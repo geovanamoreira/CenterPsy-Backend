@@ -51,11 +51,16 @@ npm run start:db
 
 ### 5. Executar o backend
 
-Em outro terminal, execute:
+Em um terminal powershell como administrador, execute:
 
 ```bash
-dotnet restore
-dotnet run
+$bytes = New-Object byte[] 32
+>> $rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
+>> $rng.GetBytes($bytes)
+>> $env:Jwt__Key = [Convert]::ToBase64String($bytes)
+>> $rng.Dispose()
+
+dotnet run --launch-profile http
 ```
 
 <p align="center">
